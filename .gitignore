@@ -1,0 +1,5 @@
+.atl/
+skills/
+*.frames.json
+.DS_Store
+__pycache__/
