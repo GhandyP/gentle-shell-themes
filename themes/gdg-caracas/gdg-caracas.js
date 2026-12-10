@@ -242,10 +242,10 @@ SCENES['gdg-caracas'] = {
     for (let i = 0; i < 4; i++) {
       g.glow(W * (.12 + .253 * i), H * (.555 + .01 * Math.sin(t * .2 + i)), W * .2, GOOGLE[i], .07 + .02 * Math.sin(t * TAU / 20 + i * 1.6));
     }
-    Y.far.fillGradient(180, '#271e4c', '#100d24', .72);
-    Y.back.fillGradient(180, '#241d46', '#0b0a1a', 1);
-    g.polyline(Y.rim, GENTLE_PURPLE, .16, 1.1);
-    g.polyline(Y.rim, GOLD, .04 + .03 * Math.sin(t * .3), 3);
+    Y.far.fillGradient(180, '#1b3a30', '#0c1b18', .8);
+    Y.back.fillGradient(180, '#1b4a33', '#091a13', 1);
+    g.polyline(Y.rim, '#52b07a', .2, 1.1);
+    g.polyline(Y.rim, GOLD, .05 + .03 * Math.sin(t * .3), 3);
     for (let i = 0; i < 5; i++) {
       const u = (hash(i, 61) + t * (.003 + .002 * hash(i, 62))) % 1.3 - .15;
       g.glow(W * u, H * (.7 + .025 * hash(i, 63)), W * .16, '#6f6a92', .09 + .03 * fbm(i, t * .05));
@@ -281,7 +281,7 @@ SCENES['gdg-caracas'] = {
       g.rect(px - 2.6 * f, py + 6.4 * f, 5.2 * f, 2 * f, GOLD, .8, .5);
     }
 
-    Y.front.fillGradient(180, '#10211f', '#070a10', 1);
+    Y.front.fillGradient(180, '#143c27', '#07120d', 1);
 
     // City: Caracas glowing in Gentle gold, Parque Central on the right.
     g.glow(W * .5, H * 1.02, W * .55, GOLD, .12);
@@ -331,15 +331,15 @@ SCENES['gdg-caracas'] = {
     g.glow(x2, y2, s2 * 1.0, G_BLUE, .06);
     macaw(g, x2, y2 - s2 * .05 * fl2, s2, .1 - .1 * Math.cos(t * .31 + 3), fl2, 'ararauna', .95, true, null);
 
-    // Signature: a large GDG bracket pair with a blinking shell cursor, top right.
-    const bx = W * .86, by = H * .145, bs = 46 * f, br = .9 + .1 * Math.sin(t * TAU / 8);
+    // Signature: a larger GDG bracket pair with a blinking shell cursor, top center.
+    const bx = W * .5, by = H * .155, bs = 62 * f, br = .9 + .1 * Math.sin(t * TAU / 8);
     g.glow(bx - bs * .55, by, bs * 2, G_BLUE, .12 * br + .2 * flash);
     g.glow(bx + bs * .55, by, bs * 2, G_YELLOW, .1 * br + .2 * flash);
     brackets(g, bx, by, bs, bs * .62, .95, bs * .16);
     const cur = smoothstep(.2, .45, Math.sin(t * TAU / 1.2) + .5);
     g.rect(bx - bs * .15, by + bs * .2, bs * .3, bs * .08, GOLD, .25 + .75 * cur, 1);
-    g.text(bx, by + bs * .88, 'GDG CARACAS', CREAM, .72, 10.5 * f, true);
-    g.text(bx, by + bs * 1.18, 'gentle · ghandyit', GENTLE_PURPLE, .55, 9 * f);
+    g.text(bx, by + bs * .82, 'GDG CARACAS', CREAM, .82, 13 * f, true);
+    g.text(bx, by + bs * 1.12, 'Ghandy.dev', GENTLE_PURPLE, .72, 10.5 * f);
 
     // Ghandyit editorial frame.
     corners(g, W, H, GOLD, .32);
